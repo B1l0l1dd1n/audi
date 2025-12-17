@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audi - Future of Mobility</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav id="navbar" class="nav-glass fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-10 py-5 transition-all duration-300">
+        <div class="flex items-center space-x-8 md:space-x-12">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Audi-Logo_2016.svg" class="w-16 md:w-20 invert" alt="Audi Logo">
+            <div class="hidden md:flex space-x-8 text-xs tracking-[0.3em] font-medium uppercase">
+                <a href="#hero" class="nav-link text-white opacity-80 hover:opacity-100">Home</a>
+                <a href="#models" class="nav-link text-white opacity-80 hover:opacity-100">Models</a>
+                <a href="#performance" class="nav-link text-white opacity-80 hover:opacity-100">Performance</a>
+                <a href="#gallery" class="nav-link text-white opacity-80 hover:opacity-100">Gallery</a>
+                <a href="#contact" class="nav-link text-white opacity-80 hover:opacity-100">Contact</a>
+            </div>
+        </div>
+        
+        <div class="flex items-center space-x-6">
+            <button id="searchBtn" class="text-white opacity-70 hover:opacity-100 hover:text-red-600 transition duration-300">
+                <i data-lucide="search" class="w-5 h-5"></i>
+            </button>
+            <div class="hidden md:block">
+                <button onclick="openModal()" class="btn-primary px-6 py-2 text-xs font-bold uppercase tracking-widest">Configure</button>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-white">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <!-- Мобильное меню -->
+        <div id="mobileMenu" class="absolute top-full left-0 w-full bg-black border-t border-white/10 hidden md:hidden py-6 px-6">
+            <div class="flex flex-col space-y-5">
+                <a href="#hero" class="nav-link text-white py-2 border-b border-white/5" onclick="closeMobileMenu()">Home</a>
+                <a href="#models" class="nav-link text-white py-2 border-b border-white/5" onclick="closeMobileMenu()">Models</a>
+                <a href="#performance" class="nav-link text-white py-2 border-b border-white/5" onclick="closeMobileMenu()">Performance</a>
+                <a href="#gallery" class="nav-link text-white py-2 border-b border-white/5" onclick="closeMobileMenu()">Gallery</a>
+                <a href="#contact" class="nav-link text-white py-2 border-b border-white/5" onclick="closeMobileMenu()">Contact</a>
+                <button onclick="openModal()" class="btn-primary py-3 text-xs font-bold uppercase tracking-widest mt-4">Configure</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция -->
+    <section id="hero" class="relative h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Можно заменить на свою картинку -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent z-10"></div>
+            <img src="image copy.png" alt="Audi R8 Spyder" class="w-full h-full object-cover object-center">
+        </div>
+        
+        <div class="absolute inset-0 z-20 hero-overlay"></div>
+        
+        <div class="relative z-30 flex w-full items-center justify-between px-6 md:px-10 section-padding">
+            <h2 class="hidden lg:block vertical-text text-7xl lg:text-9xl font-black text-outline select-none opacity-80">R8</h2>
+            
+            <div class="max-w-xl md:ml-10 reveal">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-extrabold tracking-tighter uppercase italic leading-none mb-6 hero-title">R8 Spyder</h1>
+                <p class="text-sm md:text-base text-gray-300 max-w-md mb-8 leading-relaxed">
+                    The ultimate expression of Audi performance. Experience the thrill of open-top driving with a naturally aspirated V10 engine.
+                </p>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <button onclick="openModal()" class="btn-primary px-8 py-4 text-xs font-bold uppercase tracking-widest">Configure Yours</button>
+                    <button onclick="playVideo()" class="flex items-center space-x-3 group">
+                        <div class="p-3 border border-white/30 rounded-full group-hover:bg-white group-hover:text-black transition duration-300">
+                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <span class="text-xs uppercase font-bold tracking-widest opacity-90 group-hover:opacity-100">Watch Film</span>
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex items-center space-x-4 text-xs text-gray-400">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="zap" class="w-4 h-4 text-red-600"></i>
+                        <span>602 HP</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="gauge" class="w-4 h-4 text-red-600"></i>
+                        <span>3.2s 0-100 km/h</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="wind" class="w-4 h-4 text-red-600"></i>
+                        <span>V10 Engine</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex flex-col space-y-3 items-center">
+                <div class="dot active" data-slide="0"></div>
+                <div class="dot" data-slide="1"></div>
+                <div class="dot" data-slide="2"></div>
+                <div class="dot" data-slide="3"></div>
+            </div>
+        </div>
+        
+        <!-- Кнопка прокрутки вниз -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-30 animate-bounce">
+            <a href="#models">
+                <i data-lucide="chevron-down" class="w-8 h-8 text-white/70"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Модели -->
+    <section id="models" class="py-20 md:py-32 px-6 md:px-10 bg-zinc-950 section-padding">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h3 class="text-3xl md:text-4xl font-bold uppercase tracking-tighter mb-4">Audi R8 Family</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto">Choose the R8 that matches your driving style</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Карточка 1 -->
+                <div class="model-card rounded-lg fade-in" style="animation-delay: 0.1s;">
+                    <div class="h-64 bg-gradient-to-br from-gray-900 to-black relative overflow-hidden">
+                        <img src="image.png" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-red-600 text-xs font-bold uppercase px-3 py-1">New</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold uppercase mb-2">R8 Coupe V10</h4>
+                        <p class="text-sm text-gray-400 mb-4">The quintessential supercar with a fixed roof for maximum rigidity and performance.</p>
+                        <div class="flex justify-between items-center">
+                            <p class="text-lg font-bold">From $158,600</p>
+                            <button onclick="openModelModal('R8 Coupe V10')" class="btn-outline px-4 py-2 text-xs font-bold uppercase tracking-widest">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка 2 -->
+                <div class="model-card rounded-lg fade-in" style="animation-delay: 0.2s;">
+                    <div class="h-64 bg-gradient-to-br from-gray-900 to-black relative overflow-hidden">
+                        <img src="image copy.png" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-red-600 text-xs font-bold uppercase px-3 py-1">Limited</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold uppercase mb-2">R8 Spyder GT</h4>
+                        <p class="text-sm text-gray-400 mb-4">Open-top driving with enhanced performance. The ultimate expression of freedom.</p>
+                        <div class="flex justify-between items-center">
+                            <p class="text-lg font-bold">From $249,900</p>
+                            <button onclick="openModelModal('R8 Spyder GT')" class="btn-outline px-4 py-2 text-xs font-bold uppercase tracking-widest">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Карточка 3 -->
+                <div class="model-card rounded-lg fade-in" style="animation-delay: 0.3s;">
+                    <div class="h-64 bg-gradient-to-br from-gray-900 to-black relative overflow-hidden">
+                        <img src="image copy 2.png" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-gray-800 text-xs font-bold uppercase px-3 py-1">Legend</div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold uppercase mb-2">R8 V10 Plus</h4>
+                        <p class="text-sm text-gray-400 mb-4">The track-focused variant with enhanced aerodynamics and performance tuning.</p>
+                        <div class="flex justify-between items-center">
+                            <p class="text-lg font-bold">From $199,900</p>
+                            <button onclick="openModelModal('R8 V10 Plus')" class="btn-outline px-4 py-2 text-xs font-bold uppercase tracking-widest">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Производительность -->
+    <section id="performance" class="py-20 md:py-32 px-6 md:px-10 bg-black border-t border-white/10 section-padding">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h3 class="text-3xl md:text-5xl font-black uppercase italic mb-6">V10 Performance</h3>
+                <p class="text-gray-400 max-w-3xl mx-auto text-lg">The heart of the R8 is its naturally aspirated 5.2-liter V10 engine, delivering an exhilarating driving experience with instantaneous throttle response.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="stat-box p-8 text-center rounded-lg fade-in" style="animation-delay: 0.1s;">
+                    <div class="text-4xl md:text-5xl font-bold text-red-600 mb-2">3.2<span class="text-2xl">s</span></div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500">0-100 km/h</div>
+                    <p class="text-sm text-gray-400 mt-3">Blistering acceleration</p>
+                </div>
+                
+                <div class="stat-box p-8 text-center rounded-lg fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-4xl md:text-5xl font-bold text-red-600 mb-2">602</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500">Horsepower</div>
+                    <p class="text-sm text-gray-400 mt-3">Naturally aspirated V10</p>
+                </div>
+                
+                <div class="stat-box p-8 text-center rounded-lg fade-in" style="animation-delay: 0.3s;">
+                    <div class="text-4xl md:text-5xl font-bold text-red-600 mb-2">330</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500">Top Speed (km/h)</div>
+                    <p class="text-sm text-gray-400 mt-3">Electronically limited</p>
+                </div>
+                
+                <div class="stat-box p-8 text-center rounded-lg fade-in" style="animation-delay: 0.4s;">
+                    <div class="text-4xl md:text-5xl font-bold text-red-600 mb-2">5.2</div>
+                    <div class="text-xs uppercase tracking-widest text-gray-500">Engine (L)</div>
+                    <p class="text-sm text-gray-400 mt-3">V10 configuration</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="fade-in">
+                    <h4 class="text-2xl font-bold uppercase mb-6">Engineering Excellence</h4>
+                    <p class="text-gray-400 mb-4">The Audi R8 Spyder combines lightweight construction with quattro all-wheel drive for exceptional handling in all conditions.</p>
+                    <p class="text-gray-400 mb-6">The fully automatic soft top can be opened or closed at speeds up to 50 km/h in just 20 seconds.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-red-600 mr-3"></i>
+                            <span>Carbon fiber reinforced polymer construction</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-red-600 mr-3"></i>
+                            <span>Magnetic Ride adaptive suspension</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-red-600 mr-3"></i>
+                            <span>Dynamic steering with variable ratio</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="fade-in">
+                    <img src="image copy.png" class="w-full h-80 object-cover rounded-lg" alt="Audi R8 Engine">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery" class="py-20 md:py-32 px-6 md:px-10 bg-zinc-950 border-t border-white/10 section-padding">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h3 class="text-3xl md:text-4xl font-bold uppercase tracking-tighter mb-4">Gallery</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto">Experience the R8 Spyder from every angle</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="h-64 overflow-hidden rounded-lg fade-in" style="animation-delay: 0.1s;">
+                    <img src="s7.png" class="w-full h-full object-cover hover:scale-110 transition duration-700 cursor-pointer" alt="Audi R8 Front">
+                </div>
+                
+                <div class="h-64 overflow-hidden rounded-lg fade-in" style="animation-delay: 0.2s;">
+                    <img src="rs6-r.png" class="w-full h-full object-cover hover:scale-110 transition duration-700 cursor-pointer" alt="Audi R8 Interior">
+                </div>
+                
+                <div class="h-64 overflow-hidden rounded-lg fade-in" style="animation-delay: 0.3s;">
+                    <img src="rs7-r.png" class="w-full h-full object-cover hover:scale-110 transition duration-700 cursor-pointer" alt="Audi R8 Side">
+                </div>
+                
+                <div class="h-64 overflow-hidden rounded-lg fade-in" style="animation-delay: 0.4s;">
+                    <img src="image copy.png" class="w-full h-full object-cover hover:scale-110 transition duration-700 cursor-pointer" alt="Audi R8 Back">
+                </div>
+                
+                <div class="h-64 overflow-hidden rounded-lg fade-in" style="animation-delay: 0.5s;">
+                    <img src="image.png" class="w-full h-full object-cover hover:scale-110 transition duration-700 cursor-pointer" alt="Audi R8 Driving">
+                </div>
+                
+                <div class="h-64 overflow-hidden rounded-lg fade-in" style="animation-delay: 0.6s;">
+                    <img src="image copy 2.png" class="w-full h-full object-cover hover:scale-110 transition duration-700 cursor-pointer" alt="Audi R8 Cockpit">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="py-20 md:py-32 px-6 md:px-10 bg-black border-t border-white/10 section-padding">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="fade-in">
+                <h3 class="text-3xl md:text-4xl font-bold uppercase tracking-tighter mb-6">Ready to Experience the R8?</h3>
+                <p class="text-gray-400 mb-10 max-w-2xl mx-auto">Contact us for a private showing or test drive at your nearest Audi dealership.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="p-6 border border-white/10 rounded-lg">
+                        <i data-lucide="map-pin" class="w-10 h-10 text-red-600 mx-auto mb-4"></i>
+                        <h4 class="font-bold uppercase mb-2">Find a Dealer</h4>
+                        <p class="text-sm text-gray-400">Locate your nearest Audi dealership</p>
+                    </div>
+                    
+                    <div class="p-6 border border-white/10 rounded-lg">
+                        <i data-lucide="calendar" class="w-10 h-10 text-red-600 mx-auto mb-4"></i>
+                        <h4 class="font-bold uppercase mb-2">Schedule Test Drive</h4>
+                        <p class="text-sm text-gray-400">Experience the R8 firsthand</p>
+                    </div>
+                    
+                    <div class="p-6 border border-white/10 rounded-lg">
+                        <i data-lucide="phone" class="w-10 h-10 text-red-600 mx-auto mb-4"></i>
+                        <h4 class="font-bold uppercase mb-2">Contact Specialist</h4>
+                        <p class="text-sm text-gray-400">Speak with an Audi expert</p>
+                    </div>
+                </div>
+                
+                <button onclick="openModal()" class="btn-primary px-12 py-4 text-sm font-bold uppercase tracking-widest">Request Information</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer py-12 px-6 md:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Audi-Logo_2016.svg" class="w-24 invert mb-6 md:mb-0" alt="Audi Logo">
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="text-white/70 hover:text-white transition">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-white transition">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-white transition">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-white/70 hover:text-white transition">
+                        <i data-lucide="youtube" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest">Audi R8 Spyder</p>
+                    <p class="text-xs text-gray-600 mt-1">© 2023 Audi AG. All rights reserved.</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-xs text-gray-600">*Manufacturer's suggested retail price. Excludes destination, taxes, title, license, and registration fees. Dealer sets actual price.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для конфигурации -->
+    <div id="modal" class="modal-overlay fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="modal-content p-8 max-w-md w-full rounded-lg">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold uppercase">Contact Dealer</h2>
+                <button onclick="closeModal()" class="text-white/50 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <p class="text-gray-400 mb-6">Complete the form below and a specialist will contact you within 24 hours.</p>
+            
+            <form id="contactForm" onsubmit="submitForm(event)">
+                <div class="space-y-4">
+                    <input type="text" placeholder="Full Name" class="form-input w-full p-4 text-sm" required>
+                    <input type="email" placeholder="Email Address" class="form-input w-full p-4 text-sm" required>
+                    <input type="tel" placeholder="Phone Number" class="form-input w-full p-4 text-sm" required>
+                    
+                    <select class="form-input w-full p-4 text-sm" required>
+                        <option value="" disabled selected>Select Model</option>
+                        <option value="coupe">R8 Coupe V10</option>
+                        <option value="spyder">R8 Spyder</option>
+                        <option value="gt">R8 Spyder GT</option>
+                        <option value="plus">R8 V10 Plus</option>
+                    </select>
+                    
+                    <textarea placeholder="Additional Comments" class="form-input w-full p-4 text-sm h-32"></textarea>
+                </div>
+                
+                <div class="mt-8">
+                    <button type="submit" id="submitBtn" class="btn-primary w-full py-4 font-bold uppercase text-xs">Submit Request</button>
+                    <button type="button" onclick="closeModal()" class="w-full mt-4 text-sm uppercase opacity-50 hover:opacity-100">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для деталей модели -->
+    <div id="modelModal" class="modal-overlay fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="modal-content p-8 max-w-2xl w-full rounded-lg">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="modelTitle" class="text-2xl font-bold uppercase">Model Details</h2>
+                <button onclick="closeModelModal()" class="text-white/50 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div id="modelContent" class="text-gray-300">
+                <!-- Контент будет заполнен через JavaScript -->
+            </div>
+            
+            <div class="mt-8">
+                <button onclick="openModal()" class="btn-primary px-8 py-3 font-bold uppercase text-xs">Inquire About This Model</button>
+                <button onclick="closeModelModal()" class="ml-4 btn-outline px-8 py-3 font-bold uppercase text-xs">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+</body>
+</html>
